@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="630" viewBox="0 0 700 630">
+  <title>Geometric monogram logo</title>
+  <desc>Clean vector outline of the angular interlocking monogram from the supplied image.</desc>
+  <g fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 165 L245 22 L245 376 L423 480 L583 387 L583 372 L366 372 L366 291 L687 291 L688 441 L404 593 L143 440 L143 163 L20 239"/>
+    <path d="M20 270 L20 612 L126 542 L126 210 L20 270"/>
+    <path d="M261 187 L375 114 L541 114 L681 208 L413 208 L261 295 Z"/>
+  </g>
+</svg>

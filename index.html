@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Ivan Gaylan's personal portfolio">
+  <title>Ivan Gaylan | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gaylan-final-project.vercel.app/">
+  <meta property="og:title" content="Ivan Gaylan | Portfolio">
+  <meta property="og:description" content="Ivan Gaylan's personal portfolio">
+  <meta property="og:image" content="https://gaylan-final-project.vercel.app/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ivan Gaylan | Portfolio">
+  <meta name="twitter:description" content="Ivan Gaylan's personal portfolio">
+  <meta name="twitter:image" content="https://gaylan-final-project.vercel.app/images/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Source+Code+Pro:wght@400;600&display=swap">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        fontSize: {
+          label: ["0.8rem", "1.5"],
+          body: ["1rem", "1.5"],
+          title: ["1.25rem", "1.2"],
+          heading: ["1.5625rem", "1.2"],
+          "display-sm": ["2.441rem", "1.2"],
+          display: ["3.815rem", "1.2"],
+          "display-lg": ["4.768rem", "1.2"],
+        },
+        fontWeight: { normal: "400", semibold: "600" },
+        extend: {
+          colors: {
+            background: "#121212",
+            surface: { DEFAULT: "#1B1B1B", raised: "#242424" },
+            border: "#303030",
+            divider: "#292929",
+            primary: {
+              DEFAULT: "#7C5CFF",
+              soft: "rgba(124, 92, 255, 0.14)",
+              light: "#9075FF",
+              deep: "#5B3DD6",
+              "deep-hover": "#6A4AE8",
+            },
+            accent: "#F5B942",
+            success: "#34D399",
+            text: { DEFAULT: "#E0E0E0", secondary: "#B0B0B0", muted: "#858585" },
+          },
+          fontFamily: {
+            sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+            source: ['"Source Code Pro"', "ui-monospace", "Menlo", "Consolas", "monospace"],
+          },
+          borderRadius: { "2xl": "1.125rem" },
+          boxShadow: {
+            media: "0 24px 48px -12px rgba(0, 0, 0, 0.85), 0 8px 16px rgba(0, 0, 0, 0.5)",
+          },
+          keyframes: {
+            "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+            "slide-up": {
+              from: { opacity: "0", transform: "translateY(8px)" },
+              to: { opacity: "1", transform: "translateY(0)" },
+            },
+          },
+          animation: {
+            "fade-in": "fade-in 150ms ease-out",
+            "slide-up": "slide-up 200ms ease-out",
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add("js-menu");
+
+    (function () {
+      var root = document.documentElement;
+      var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var loaded = false, shown = false;
+      function drawn() {
+        if (still) return true;
+        var path = document.querySelector(".loader-path-3");
+        var anim = path && path.getAnimations && path.getAnimations()[0];
+        if (!anim) return true;
+        var t = anim.currentTime - 800;
+        if (t < 0) return false;
+        t = t % 2600;
+        return t >= 1750 && t <= 2300;
+      }
+      function show() {
+        if (shown || !loaded) return;
+        if (!drawn()) return setTimeout(show, 40);
+        shown = true;
+        var loader = document.getElementById("loader");
+        if (loader) loader.classList.add("is-leaving");
+        root.classList.remove("page-pending");
+        document.dispatchEvent(new Event("pageready"));
+        setTimeout(function () { root.classList.remove("loading"); }, 700);
+      }
+      function markLoaded() { loaded = true; show(); }
+      root.classList.add("page-pending", "loading");
+      setTimeout(markLoaded, 5000);
+      document.addEventListener("DOMContentLoaded", function () {
+        function ready() {
+          var bar = document.getElementById("top-bar");
+          if (!bar || getComputedStyle(bar).position !== "sticky") return requestAnimationFrame(ready);
+          if (!document.fonts || !document.fonts.load) return markLoaded();
+          Promise.all([
+            document.fonts.load("400 1em Geist"), document.fonts.load("600 1em Geist"),
+            document.fonts.load("400 1em 'Source Code Pro'"), document.fonts.load("600 1em 'Source Code Pro'"),
+          ]).then(markLoaded, markLoaded);
+        }
+        requestAnimationFrame(ready);
+      });
+    })();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-anim", "reveal-ready");
+  </script>
+</head>
+<body class="min-h-screen font-sans text-body text-text antialiased">
+  <div id="loader" role="status" aria-label="Loading">
+    <svg viewBox="0 0 700 630" width="200" height="180" aria-hidden="true" focusable="false">
+      <path class="loader-path loader-path-1" pathLength="1" d="M20 165 L245 22 L245 376 L423 480 L583 387 L583 372 L366 372 L366 291 L687 291 L688 441 L404 593 L143 440 L143 163 L20 239"/>
+      <path class="loader-path loader-path-2" pathLength="1" d="M20 270 L20 612 L126 542 L126 210 L20 270"/>
+      <path class="loader-path loader-path-3" pathLength="1" d="M261 187 L375 114 L541 114 L681 208 L413 208 L261 295 Z"/>
+    </svg>
+  </div>
+
+  <div id="hero-background" aria-hidden="true" class="pointer-events-none -z-10"></div>
+
+  <a href="#main" class="sr-only rounded-full border border-primary/50 bg-surface px-3 py-2 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50">Skip to content</a>
+
+  <header id="top-bar" class="top-bar sticky top-0 z-40 font-source">
+    <div class="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-4 sm:gap-x-4 sm:px-8 lg:px-12">
+      <a href="#home" class="relative z-10 order-1 flex items-center gap-3 rounded-lg">
+        <img src="images/logo.svg" alt="Monogram logo" width="700" height="630" class="h-12 w-auto shrink-0">
+        <span class="flex flex-col justify-between">
+          <span class="text-label text-text-secondary">Designer</span>
+          <span class="font-semibold">Ivan Gaylan</span>
+        </span>
+      </a>
+      <button type="button" id="menu-button" class="relative z-10 order-2 ml-auto min-h-11 min-w-11 items-center justify-center rounded-full text-text" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+        <svg class="icon-open h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <svg class="icon-close h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="site-menu" class="order-3 flex w-full flex-col gap-2 md:contents">
+        <nav aria-label="Main" class="rounded-3xl border border-white/15 p-1 md:order-2 md:ml-auto md:rounded-full">
+          <ul class="flex flex-col md:flex-row">
+            <li class="flex-1"><a href="#projects" class="flex min-h-11 flex-1 items-center justify-center rounded-full px-4 text-text-secondary transition-colors hover:bg-surface-raised hover:text-text">Craft</a></li>
+            <li class="flex-1"><a href="#intro" class="flex min-h-11 flex-1 items-center justify-center rounded-full px-4 text-text-secondary transition-colors hover:bg-surface-raised hover:text-text">About</a></li>
+            <li class="flex-1"><a href="#skills" class="flex min-h-11 flex-1 items-center justify-center rounded-full px-4 text-text-secondary transition-colors hover:bg-surface-raised hover:text-text">Stack</a></li>
+          </ul>
+        </nav>
+        <a href="#contact" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 font-semibold text-background transition-colors hover:bg-white/85 md:order-3">
+          Let's talk
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <div class="mt-8 w-full border-t border-border pt-6 font-source text-label uppercase tracking-widest md:hidden">
+          <a href="mailto:ivangaylan2004@gmail.com" class="block break-all text-text-secondary">ivangaylan2004@gmail.com</a>
+          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-text-secondary">
+            <li><a href="https://github.com/ivangaylan-fcu" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-2"><img src="images/github.svg" alt="" width="98" height="96" class="h-4 w-4 object-contain">GitHub</a></li>
+            <li><a href="https://www.facebook.com/vvvvaaaannnnn" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-2"><img src="images/facebook.png" alt="" width="96" height="96" class="h-4 w-4 object-contain">Facebook</a></li>
+            <li><a href="https://www.instagram.com/ivan.gaylan" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-2"><img src="images/instagram.svg" alt="" width="1000" height="1000" class="h-4 w-4 object-contain">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto max-w-[1800px] space-y-16 px-4 py-6 sm:px-8 lg:px-12">
+
+    <section id="home" aria-labelledby="home-title" class="relative -mt-6 grid min-h-[calc(100svh-10rem)] animate-slide-up content-center items-center gap-4 pb-16 pt-4 md:mt-0 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8 lg:gap-12">
+      <h1 id="home-title" class="min-w-0 break-words font-geist text-display-sm max-md:text-[1.953rem]/[1.2] font-semibold tracking-tight lg:text-display 2xl:text-display-lg">Hi, I'm Ivan — Full-Stack Developer &amp; Product Builder for guilds, small businesses, and online communities.</h1>
+
+      <img id="hero-photo" src="images/profile.jpg" alt="Profile photo placeholder" width="1200" height="1600" class="aspect-[3/4] h-auto w-full rounded-2xl object-cover shadow-media md:w-[min(36vw,calc((100svh-14rem)*0.75),33rem)]">
+    </section>
+
+    <section id="projects">
+
+      <div class="projects-stage flex min-h-[100svh] flex-col justify-center pb-6 pt-[5.5rem]">
+
+        <div class="project-carousel relative">
+        <ul id="project-list" class="project-grid mt-5 grid w-full gap-6 max-md:flex max-md:gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <li class="reveal">
+              <article class="flip-card relative h-full">
+                <div class="flip-inner relative h-full">
+
+                  <div class="flip-front h-full overflow-hidden rounded-2xl bg-surface shadow-media">
+                    <img src="images/zodiac.jpg" alt="Screenshot of the ZODIAC Guild Manager attendance page, showing guild league and Emperium Overrun events for the month" width="900" height="1200" class="aspect-[3/4] h-auto w-full object-cover">
+                    <h3 class="p-4 text-title font-semibold tracking-tight sm:px-5">ZODIAC Guild Manager</h3>
+                  </div>
+
+                  <div id="zodiac-details" class="flip-back absolute inset-0 flex flex-col gap-4 overflow-hidden rounded-2xl bg-surface-raised p-4 sm:p-5">
+                    <p class="text-title font-semibold tracking-tight" aria-hidden="true">ZODIAC Guild Manager</p>
+                    <p class="text-text-secondary">A web app for a guild of up to 80 members, covering the roster, attendance, auctions, an audit log and user roles.</p>
+                    <dl>
+                      <dt class="font-source text-label uppercase tracking-wide text-text-secondary">My role</dt>
+                      <dd>Full-stack developer (frontend &amp; backend)</dd>
+                    </dl>
+                    <ul aria-label="Tools used" class="flex flex-wrap gap-2">
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Next.js</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">TypeScript</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Tailwind CSS</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Supabase</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Vitest</li>
+                    </ul>
+                    <p class="mt-auto flex items-center gap-2 text-label text-text-secondary">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-success" aria-hidden="true"></span>
+                      Live
+                    </p>
+                  </div>
+                </div>
+                <button type="button" class="flip-toggle absolute inset-0 z-10 w-full cursor-pointer rounded-2xl" aria-pressed="false" aria-controls="zodiac-details">
+                  <span class="sr-only">Show details for ZODIAC Guild Manager</span>
+                </button>
+              </article>
+            </li>
+
+            <li class="reveal">
+              <article class="flip-card relative h-full">
+                <div class="flip-inner relative h-full">
+
+                  <div class="flip-front h-full overflow-hidden rounded-2xl bg-surface shadow-media">
+                    <img src="images/pawnshop.jpg" alt="Screenshot of the pawnshop dashboard, showing collections, profit, active loans and a cash flow chart" width="900" height="1200" class="aspect-[3/4] h-auto w-full object-cover">
+                    <h3 class="p-4 text-title font-semibold tracking-tight sm:px-5">Pawnshop Management System</h3>
+                  </div>
+
+                  <div id="pawnshop-details" class="flip-back absolute inset-0 flex flex-col gap-4 overflow-hidden rounded-2xl bg-surface-raised p-4 sm:p-5">
+                    <p class="text-title font-semibold tracking-tight" aria-hidden="true">Pawnshop Management System</p>
+                    <p class="text-text-secondary">A web system for pawn transactions, a point of sale for forfeited items, customer records that can never be edited, and four staff roles with their own access.</p>
+                    <dl>
+                      <dt class="font-source text-label uppercase tracking-wide text-text-secondary">My role</dt>
+                      <dd>Full-stack developer (frontend &amp; backend)</dd>
+                    </dl>
+                    <ul aria-label="Tools used" class="flex flex-wrap gap-2">
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Laravel</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">PHP</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">MySQL</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Tailwind CSS</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Alpine.js</li>
+                    </ul>
+                    <p class="mt-auto flex items-center gap-2 text-label text-text-secondary">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                      Prototype
+                    </p>
+                  </div>
+                </div>
+                <button type="button" class="flip-toggle absolute inset-0 z-10 w-full cursor-pointer rounded-2xl" aria-pressed="false" aria-controls="pawnshop-details">
+                  <span class="sr-only">Show details for Pawnshop Management System</span>
+                </button>
+              </article>
+            </li>
+
+            <li class="reveal">
+              <article class="flip-card relative h-full">
+                <div class="flip-inner relative h-full">
+
+                  <div class="flip-front h-full overflow-hidden rounded-2xl bg-surface shadow-media">
+                    <img src="images/zhub.jpg" alt="Screenshot of zHub showing a three-by-three game board" width="900" height="1200" class="aspect-[3/4] h-auto w-full object-cover">
+                    <h3 class="p-4 text-title font-semibold tracking-tight sm:px-5">zHub</h3>
+                  </div>
+
+                  <div id="zhub-details" class="flip-back absolute inset-0 flex flex-col gap-4 overflow-hidden rounded-2xl bg-surface-raised p-4 sm:p-5">
+                    <p class="text-title font-semibold tracking-tight" aria-hidden="true">zHub</p>
+                    <p class="text-text-secondary">A small native Windows app where a Rust solver works out the next move behind a React interface.</p>
+                    <dl>
+                      <dt class="font-source text-label uppercase tracking-wide text-text-secondary">My role</dt>
+                      <dd>Developer</dd>
+                    </dl>
+                    <ul aria-label="Tools used" class="flex flex-wrap gap-2">
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Tauri</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">Rust</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">React</li>
+                      <li class="rounded-full border border-border bg-background px-2.5 py-0.5 text-label text-text-secondary">TypeScript</li>
+                    </ul>
+                    <p class="mt-auto flex items-center gap-2 text-label text-text-secondary">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                      Desktop app
+                    </p>
+                  </div>
+                </div>
+                <button type="button" class="flip-toggle absolute inset-0 z-10 w-full cursor-pointer rounded-2xl" aria-pressed="false" aria-controls="zhub-details">
+                  <span class="sr-only">Show details for zHub</span>
+                </button>
+              </article>
+            </li>
+        </ul>
+        <button type="button" class="carousel-btn carousel-prev md:hidden" aria-label="Previous project" aria-controls="project-list" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="carousel-btn carousel-next md:hidden" aria-label="Next project" aria-controls="project-list" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro" aria-labelledby="intro-title" class="space-y-16">
+      <h2 id="intro-title" class="sr-only">Video introduction</h2>
+
+      <div data-fx class="mx-auto w-full max-w-[min(1280px,max(20rem,calc((100svh-8rem)*16/9)))]">
+        <div class="fx-part fx-zoom aspect-video overflow-hidden rounded-2xl bg-surface shadow-media">
+          <video id="intro-video" data-muted="true" autoplay muted loop playsinline role="button" tabindex="0" poster="images/video-poster.jpg" width="1280" height="720" aria-label="30-second introduction video, muted. Click to unmute" class="h-full w-full cursor-pointer object-cover">
+            <source src="videos/intro.mp4" type="video/mp4">
+            <a href="videos/intro.mp4">Download the introduction video</a>
+          </video>
+        </div>
+      </div>
+      <section id="about" aria-labelledby="about-title" class="mx-auto w-full max-w-[1280px]">
+        <h2 id="about-title" class="sr-only">About me</h2>
+        <ol class="fx-steps grid gap-8 md:grid-cols-3">
+          <li data-fx class="relative pl-8 md:pl-0 md:pt-8">
+            <span class="fx-dot absolute left-0 top-1 h-3 w-3 rounded-full bg-primary md:top-0" aria-hidden="true"></span>
+
+            <span class="fx-line absolute -bottom-7 left-[5px] top-6 w-px bg-border md:-right-8 md:bottom-auto md:left-5 md:top-[5px] md:h-px md:w-auto" aria-hidden="true"></span>
+            <h3 class="fx-part text-title font-semibold tracking-tight [--d:100ms]">Where I'm from</h3>
+            <p class="fx-part [--d:200ms] mt-2 text-text-secondary">Capiz, Philippines — the “Seafood Capital of the Philippines” on the northern coast of Panay Island, and the home of the glowing capiz-shell lanterns. A small, close-knit place where people look out for each other, which is why I like building things that make a group’s life easier.</p>
+          </li>
+          <li data-fx class="relative pl-8 md:pl-0 md:pt-8">
+            <span class="fx-dot absolute left-0 top-1 h-3 w-3 rounded-full bg-primary md:top-0" aria-hidden="true"></span>
+
+            <span class="fx-line absolute -bottom-7 left-[5px] top-6 w-px bg-border md:-right-8 md:bottom-auto md:left-5 md:top-[5px] md:h-px md:w-auto" aria-hidden="true"></span>
+            <h3 class="fx-part text-title font-semibold tracking-tight [--d:100ms]">How I got into tech</h3>
+            <p class="fx-part [--d:200ms] mt-2 text-text-secondary">It started with Minecraft servers I set up for my friends. Keeping them online, fixing crashes and adding plugins taught me how servers, configs and databases fit together. From there I moved on to Discord bots and web apps, and a hobby for my friends turned into a career path.</p>
+          </li>
+          <li data-fx class="relative pl-8 md:pl-0 md:pt-8">
+            <span class="fx-dot absolute left-0 top-1 h-3 w-3 rounded-full bg-primary md:top-0" aria-hidden="true"></span>
+            <h3 class="fx-part text-title font-semibold tracking-tight [--d:100ms]">What drives me</h3>
+            <p class="fx-part [--d:200ms] mt-2 text-text-secondary">I like making things that people actually use. The best part of any project is when friends or teammates start relying on something I built, and I keep learning so that the next one is a little better than the last.</p>
+          </li>
+        </ol>
+      </section>
+      <section id="skills" aria-labelledby="skills-title" class="grid gap-10 border-t border-divider pt-12 lg:grid-cols-12 lg:gap-12">
+
+        <div data-fx class="self-start lg:sticky lg:top-32 lg:col-span-4">
+          <p class="fx-part font-source text-label uppercase tracking-wide text-primary-light">Skills and tools</p>
+          <h2 id="skills-title" class="fx-part [--d:100ms] mt-4 text-display-sm font-semibold tracking-tight">From the first layout <span class="fx-part [--d:250ms] block text-primary-light">to the shipped app.</span></h2>
+          <p class="fx-part [--d:400ms] mt-5 max-w-[40ch] text-text-secondary">Five areas I work in. Most projects need several of them.</p>
+        </div>
+
+        <div class="min-w-0 lg:col-span-7 lg:col-start-6">
+        <ul class="divide-y divide-divider">
+          <li data-fx class="py-10 first:pt-0 last:pb-0 lg:py-12 lg:first:pt-0 lg:last:pb-0">
+            <h3 class="fx-part text-heading font-semibold tracking-tight">Frontend</h3>
+            <p class="fx-part [--d:80ms] mt-3 max-w-[60ch] text-text-secondary">The screens people actually use, from guild rosters to this page, built to stay clear on phones and desktops.</p>
+            <ul aria-label="Frontend tools" class="fx-tools mt-5 flex flex-wrap gap-x-2 gap-y-1 font-source text-label font-semibold uppercase tracking-wide">
+              <li class="fx-part flex items-center gap-2">HTML<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">CSS<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Tailwind CSS<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">TypeScript<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">React<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Next.js<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Blade<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Alpine.js<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Vite</li>
+            </ul>
+          </li>
+          <li data-fx class="py-10 first:pt-0 last:pb-0 lg:py-12 lg:first:pt-0 lg:last:pb-0">
+            <h3 class="fx-part text-heading font-semibold tracking-tight">Backend and data</h3>
+            <p class="fx-part [--d:80ms] mt-3 max-w-[60ch] text-text-secondary">Where the records live: the members, attendance and roles behind a guild manager, and the pawn records and role-based access of a pawnshop system.</p>
+            <ul aria-label="Backend and data tools" class="fx-tools mt-5 flex flex-wrap gap-x-2 gap-y-1 font-source text-label font-semibold uppercase tracking-wide">
+              <li class="fx-part flex items-center gap-2">Supabase<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">PostgreSQL<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Node.js<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">PHP<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Laravel<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">MySQL</li>
+            </ul>
+          </li>
+          <li data-fx class="py-10 first:pt-0 last:pb-0 lg:py-12 lg:first:pt-0 lg:last:pb-0">
+            <h3 class="fx-part text-heading font-semibold tracking-tight">Desktop apps</h3>
+            <p class="fx-part [--d:80ms] mt-3 max-w-[60ch] text-text-secondary">Small native Windows apps like zHub, where a Rust solver works out the next move behind a React interface.</p>
+            <ul aria-label="Desktop apps tools" class="fx-tools mt-5 flex flex-wrap gap-x-2 gap-y-1 font-source text-label font-semibold uppercase tracking-wide">
+              <li class="fx-part flex items-center gap-2">Rust<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Tauri</li>
+            </ul>
+          </li>
+          <li data-fx class="py-10 first:pt-0 last:pb-0 lg:py-12 lg:first:pt-0 lg:last:pb-0">
+            <h3 class="fx-part text-heading font-semibold tracking-tight">Testing and delivery</h3>
+            <p class="fx-part [--d:80ms] mt-3 max-w-[60ch] text-text-secondary">Checking that things work, keeping a history of every change, and getting the app online.</p>
+            <ul aria-label="Testing and delivery tools" class="fx-tools mt-5 flex flex-wrap gap-x-2 gap-y-1 font-source text-label font-semibold uppercase tracking-wide">
+              <li class="fx-part flex items-center gap-2">Vitest<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">ESLint<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Git<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">GitHub<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Composer<span class="text-primary-light" aria-hidden="true">·</span></li>
+              <li class="fx-part flex items-center gap-2">Vercel</li>
+            </ul>
+          </li>
+          <li data-fx class="py-10 first:pt-0 last:pb-0 lg:py-12 lg:first:pt-0 lg:last:pb-0">
+            <h3 class="fx-part text-heading font-semibold tracking-tight">Design</h3>
+            <p class="fx-part [--d:80ms] mt-3 max-w-[60ch] text-text-secondary">Planning layouts and keeping colors, type and components consistent from one screen to the next.</p>
+            <ul aria-label="Design tools" class="fx-tools mt-5 flex flex-wrap gap-x-2 gap-y-1 font-source text-label font-semibold uppercase tracking-wide">
+              <li class="fx-part flex items-center gap-2">Figma</li>
+            </ul>
+          </li>
+        </ul>
+        <div data-fx class="mt-10 lg:mt-12">
+
+          <div class="fx-part rounded-xl border border-border bg-surface p-5 sm:p-8">
+          <div class="fx-part [--d:100ms] flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p class="font-source text-label uppercase tracking-wide text-text-secondary">Design to release</p>
+            <p class="text-label text-text-secondary">How the work reaches people</p>
+          </div>
+          <ul class="mt-8 grid gap-6 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              <li class="fx-part [--d:220ms] border-t border-divider pt-5">
+                <h3 class="text-title font-semibold tracking-tight">Front-end fluency</h3>
+                <p class="mt-3 text-text-secondary">I build the screens myself with HTML, Tailwind CSS and React, so layouts are practical and work on any screen size.</p>
+              </li>
+              <li class="fx-part [--d:340ms] border-t border-divider pt-5">
+                <h3 class="text-title font-semibold tracking-tight">Consistent design</h3>
+                <p class="mt-3 text-text-secondary">One set of colors, type sizes and component rules, so every screen looks and behaves like part of the same app.</p>
+              </li>
+              <li class="fx-part [--d:460ms] border-t border-divider pt-5">
+                <h3 class="text-title font-semibold tracking-tight">Testing and release</h3>
+                <p class="mt-3 text-text-secondary">Vitest and ESLint help catch problems early, while Git, GitHub and Vercel track each change and put it online.</p>
+              </li>
+          </ul>
+          </div>
+        </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title" class="mx-auto grid min-h-[80svh] w-full max-w-6xl content-center items-center gap-10 border-t border-divider py-12 lg:grid-cols-2 lg:gap-16">
+      <div data-fx>
+        <p class="fx-part font-source text-label uppercase tracking-wide text-primary-light">Get in touch</p>
+        <h2 id="contact-title" class="fx-part [--d:100ms] mt-4 max-w-[18ch] text-display-sm font-semibold tracking-tight">Have something that needs organizing? <span class="fx-part [--d:350ms] block text-primary-light">Let's build it.</span></h2>
+        <p class="fx-part [--d:500ms] mt-5 max-w-[48ch] text-text-secondary">Tell me what you're working on and where it gets messy. Email is the best place to start.</p>
+      </div>
+
+      <div data-fx class="w-full lg:max-w-2xl lg:justify-self-end">
+        <div class="fx-part rounded-2xl border border-border bg-surface p-5 sm:p-10">
+        <p class="fx-part [--d:150ms] font-source text-label uppercase tracking-wide text-text-secondary">Start a conversation</p>
+        <p class="fx-part [--d:230ms] mt-4 max-w-[30ch] text-title">The quickest way to reach me is a direct email.</p>
+        <div class="fx-part [--d:310ms] mt-6 flex flex-wrap items-center gap-3">
+          <a href="mailto:ivangaylan2004@gmail.com" class="min-w-0 break-words rounded border-b border-border pb-1 text-title font-semibold tracking-tight hover:border-primary">ivangaylan2004<wbr>@gmail.com</a>
+          <button type="button" id="copy-email" data-email="ivangaylan2004@gmail.com" class="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-source transition-colors hover:bg-surface-raised text-label uppercase tracking-wide text-text-secondary" hidden>Copy</button>
+          <span id="copy-status" role="status" class="sr-only"></span>
+        </div>
+        <div class="fx-part [--d:390ms]">
+          <a href="mailto:ivangaylan2004@gmail.com" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-deep px-5 font-source font-semibold text-text transition-colors hover:bg-primary-deep-hover hover:text-white">
+            Email me
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        </div>
+
+        <div class="fx-part [--d:470ms] mt-8 border-t border-divider pt-6">
+          <p id="social-title" class="text-label text-text-secondary">Or find me on</p>
+
+          <ul aria-labelledby="social-title" class="mt-3 flex flex-wrap gap-2">
+            <li><a href="https://github.com/ivangaylan-fcu" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-source transition-colors hover:bg-surface-raised gap-2">
+              <img src="images/github.svg" alt="" width="98" height="96" class="h-5 w-5 shrink-0 object-contain">
+              GitHub
+            </a></li>
+            <li><a href="https://www.facebook.com/vvvvaaaannnnn" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-source transition-colors hover:bg-surface-raised gap-2">
+              <img src="images/facebook.png" alt="" width="96" height="96" class="h-5 w-5 shrink-0 object-contain">
+              Facebook
+            </a></li>
+            <li><a href="https://www.instagram.com/ivan.gaylan" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-source transition-colors hover:bg-surface-raised gap-2">
+              <img src="images/instagram.svg" alt="" width="1000" height="1000" class="h-5 w-5 shrink-0 object-contain">
+              Instagram
+            </a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="scroll-cue" class="scroll-cue pointer-events-none fixed inset-x-0 bottom-6 z-10 flex justify-center text-text-secondary" aria-hidden="true">
+    <svg class="scroll-cue-icon h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+
+  <footer class="border-t border-divider px-4 py-6 text-center text-label text-text-muted">
+    <p>&copy; 2026 Ivan Gaylan</p>
+  </footer>
+
+  <script src="js/scroll.js"></script>
+  <script src="js/main.js"></script>
+
+  <script src="js/particles.js"></script>
+  <script src="js/hero-background.js"></script>
+</body>
+</html>
